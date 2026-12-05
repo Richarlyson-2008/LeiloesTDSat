@@ -13,12 +13,33 @@ import javax.swing.table.DefaultTableModel;
  */
 public class listagemVIEW extends javax.swing.JFrame {
 
+    private void carregarProdutos() {
+
+    DefaultTableModel modelo =
+            (DefaultTableModel) listaProdutos.getModel();
+
+    modelo.setRowCount(0);
+
+    ProdutosDAO dao = new ProdutosDAO();
+
+    ArrayList<ProdutosDTO> produtos = dao.listarProdutos();
+
+    for (ProdutosDTO produto : produtos) {
+
+        modelo.addRow(new Object[]{
+            produto.getId(),
+            produto.getNome(),
+            produto.getValor(),
+            produto.getStatus()
+        });
+    }
+}
     /**
      * Creates new form listagemVIEW
      */
     public listagemVIEW() {
         initComponents();
-        listarProdutos();
+        carregarProdutos();
     }
 
     /**

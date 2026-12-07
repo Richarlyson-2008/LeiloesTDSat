@@ -19,15 +19,26 @@ public class conectaDAO {
     
     public Connection connectDB(){
         Connection conn = null;
-        
-        try {
-        
-            conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/uc11?user=root&password=Ry020608#");
-            
-        } catch (SQLException erro){
-            JOptionPane.showMessageDialog(null, "Erro ConectaDAO" + erro.getMessage());
-        }
-        return conn;
+
+    try {
+        String url = "jdbc:mysql://localhost:3306/uc11"
+                + "?useSSL=false"
+                + "&allowPublicKeyRetrieval=true";
+
+        conn = DriverManager.getConnection(
+                url,
+                "root",
+                "Ry020608#"
+        );
+
+    } catch (SQLException erro) {
+        JOptionPane.showMessageDialog(
+                null,
+                "Erro ConectaDAO: " + erro.getMessage()
+        );
     }
+
+    return conn;
+}
     
 }

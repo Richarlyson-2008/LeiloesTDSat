@@ -72,8 +72,60 @@ public class ProdutosDAO {
     return listagem;
     }
     
+    public void venderProduto(Integer id) {
+    conn = new conectaDAO().connectDB();
+
+    try {
+        String sql = "UPDATE produtos SET status = ? WHERE id = ?";
+
+        PreparedStatement pstm = conn.prepareStatement(sql);
+
+        pstm.setString(1, "Vendido");
+        pstm.setInt(2, id);
+
+        pstm.executeUpdate();
+
+        JOptionPane.showMessageDialog(null,
+                "Produto vendido com sucesso!");
+
+    } catch (Exception erro) {
+        JOptionPane.showMessageDialog(null,
+                "Erro ao vender produto: " + erro.getMessage());
+    }
+}
     
-    
-        
+    public ArrayList<ProdutosDTO> listarProdutosVendidos() {
+
+    ArrayList<ProdutosDTO> vendidos = new ArrayList<>();
+
+    String sql = "SELECT id, nome, valor, status FROM produtos WHERE status = ?";
+
+    try (Connection conexao = new conectaDAO().connectDB();
+         PreparedStatement stmt = conexao.prepareStatement(sql)) {
+
+        stmt.setString(1, "Vendido");
+
+        try (ResultSet rs = stmt.executeQuery()) {
+
+            while (rs.next()) {
+
+                ProdutosDTO produto = new ProdutosDTO();
+
+                produto.setId(rs.getInt("id"));
+                produto.setNome(rs.getString("nome"));
+                produto.setValor(rs.getInt("valor"));
+                produto.setStatus(rs.getString("status"));
+
+                vendidos.add(produto);
+            }
+        }
+
+    } catch (Exception erro) {
+        JOptionPane.showMessageDialog(null,
+                "Erro ao listar produtos vendidos: " + erro.getMessage());
+    }
+
+    return vendidos;
+}
 }
 
